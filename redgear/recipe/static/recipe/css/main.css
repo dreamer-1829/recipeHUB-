@@ -1,0 +1,16 @@
+body {
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  letter-spacing: 0.2px;
+}
+
+.card {
+  border-radius: 0.8rem;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}

@@ -1,0 +1,57 @@
+{% extends "recipe/base.html" %}
+{% block title %}Reporting{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Reporting</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-secondary mb-1">Total Views</p>
+        <h2 class="h4 mb-0">{{ total_views }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <p class="text-secondary mb-1">Total Reports</p>
+        <h2 class="h4 mb-0">{{ report_count }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Top Recipes by Views</h2>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Recipe</th>
+            <th>Owner</th>
+            <th>Total Views</th>
+            <th>Last Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for report in top_reports %}
+            <tr>
+              <td>{{ report.recipe.title }}</td>
+              <td>{{ report.recipe.created_by.username }}</td>
+              <td>{{ report.total_views }}</td>
+              <td>{{ report.last_updated|date:"d M Y, H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="text-center py-4">No report data available.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

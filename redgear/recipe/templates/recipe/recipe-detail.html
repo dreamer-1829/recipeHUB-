@@ -1,0 +1,30 @@
+{% extends "recipe/base.html" %}
+{% block title %}Recipe Detail{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <div>
+        <h1 class="h3 mb-1">{{ recipe.title }}</h1>
+        <p class="text-secondary mb-0">
+          By {{ recipe.created_by.username }} on {{ recipe.created_at|date:"d M Y, H:i" }}
+        </p>
+      </div>
+      {% if recipe.is_active %}
+        <span class="badge text-bg-success">Active</span>
+      {% else %}
+        <span class="badge text-bg-secondary">Inactive</span>
+      {% endif %}
+    </div>
+
+    <hr>
+    <p class="mb-4">{{ recipe.description|linebreaks }}</p>
+
+    <a href="{% url 'recipe_list' %}" class="btn btn-outline-secondary">Back to List</a>
+    {% if request.user == recipe.created_by or request.user.is_staff %}
+      <a href="{% url 'recipe_edit' recipe.id %}" class="btn btn-outline-primary">Edit</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
